@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Kartu Edukasi Kolesterol</title>
+    <style>
+        /* CSS untuk styling umum */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Warna lembut untuk tema kesehatan */
+            text-align: center;
+            padding: 20px;
+        }
+        
+        h1, h2 {
+            color: #2c3e50; /* Warna biru gelap untuk judul */
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Styling untuk kartu */
+        .card {
+            width: 200px;
+            height: 300px;
+            perspective: 1000px; /* Efek 3D untuk flip */
+            margin: 10px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        
+        .card.flip .card-inner {
+            transform: rotateY(180deg); /* Membalik kartu */
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border: 1px solid #3498db; /* Border biru */
+            border-radius: 10px;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Bayangan untuk tampilan 3D */
+        }
+        
+        .card-back {
+            transform: rotateY(180deg); /* Sisi belakang awalnya tersembunyi */
+            background-color: #e8f4f8; /* Warna berbeda untuk sisi belakang */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Game Kartu Edukasi Kolesterol</h1>
+        <h2>Selamat datang! Klik kartu untuk belajar tentang kolesterol.</h2>
+        <p>Kolesterol adalah zat lemak dalam darah yang penting untuk kesehatan, tapi jika berlebih, bisa menyebabkan penyakit jantung. Game ini membantu Anda memahami lebih lanjut melalui kartu interaktif.</p>
+        
+        <div id="game-area">
+            <!-- Kartu 1 -->
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3>Apa itu Kolesterol?</h3>
+                    </div>
+                    <div class="card-back">
+                        <p>Kolesterol adalah zat lemak yang dibutuhkan tubuh untuk membangun sel, tetapi jika terlalu tinggi, bisa menyumbat pembuluh darah dan meningkatkan risiko penyakit jantung.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kartu 2 -->
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3>Jenis Kolesterol</h3>
+                    </div>
+                    <div class="card-back">
+                        <p>Ada HDL (baik) yang membantu membersihkan kolesterol, dan LDL (jahat) yang bisa menumpuk di dinding pembuluh darah.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kartu 3 -->
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3>Risiko Tinggi Kolesterol</h3>
+                    </div>
+                    <div class="card-back">
+                        <p>Faktor risiko meliputi pola makan buruk, kurang olahraga, obesitas, dan riwayat keluarga. Periksa kolesterol secara rutin!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kartu 4 -->
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3>Makanan yang Baik</h3>
+                    </div>
+                    <div class="card-back">
+                        <p>Makanan seperti buah, sayur, ikan, dan oat bisa menurunkan kolesterol. Hindari makanan tinggi lemak jenuh seperti daging merah dan gorengan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <p>Kembali ke sisi depan dengan mengklik kartu lagi. Belajarlah dan bagikan pengetahuan ini!</p>
+    </div>
+
+    <script>
+        function flipCard(card) {
+            card.classList.toggle('flip');  // Toggle kelas 'flip' untuk membalik kartu
+        }
+    </script>
+</body>
+</html>
